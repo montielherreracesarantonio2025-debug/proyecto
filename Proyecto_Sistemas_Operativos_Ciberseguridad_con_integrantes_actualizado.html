@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Operativos y Ciberseguridad</title>
+<style>
+:root{--navy:#101a36;--blue:#246bfe;--cyan:#42d6d0;--violet:#7957e8;--ink:#17213b;--muted:#64708a;--paper:#f4f7ff;--white:#fff}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+header{background:radial-gradient(circle at 85% 15%,#344e9b 0,transparent 32%),linear-gradient(135deg,#0b1530,#172b59 60%,#243b77);color:white;padding:22px max(6%,calc((100% - 1120px)/2)) 75px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
+.brand svg{width:48px;height:48px}
+nav a{color:#e8efff;text-decoration:none;font-size:.92rem;margin:5px 9px}
+nav a:hover{color:var(--cyan)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;padding-top:65px}
+.eyebrow{color:var(--cyan);font-weight:bold;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.05;margin:12px 0 18px}
+.hero p{font-size:1.12rem;color:#dbe5ff;max-width:650px}
+.btn{display:inline-block;background:var(--cyan);color:#09213a;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:30px;margin-top:15px}
+.hero-art{background:#ffffff12;border:1px solid #ffffff30;border-radius:28px;padding:20px;text-align:center}
+.hero-art svg{width:100%;max-width:360px;height:auto}
+main{max-width:1120px;margin:auto;padding:0 22px 70px}
+section{padding:62px 0 8px;scroll-margin-top:20px}
+.section-head{max-width:720px;margin-bottom:25px}
+.kicker{color:var(--blue);font-size:.78rem;font-weight:bold;text-transform:uppercase;letter-spacing:2px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:8px 0 12px;color:var(--navy)}
+h3{margin:8px 0;color:var(--navy)}
+.lead{color:var(--muted);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid #e4e9f5;border-radius:18px;padding:22px;box-shadow:0 8px 24px #172b590b}
+.card p{color:var(--muted);margin-bottom:0}
+.icon{width:48px;height:48px;border-radius:14px;background:#edf2ff;display:grid;place-items:center;font-size:1.55rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.panel{border-radius:20px;padding:26px;background:#eaf0ff}
+.panel.cloud{background:#e5fbf8}
+.tag{display:inline-block;background:#e9efff;color:#3154a4;padding:5px 11px;border-radius:20px;font-size:.78rem;font-weight:bold}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:white;border-radius:16px;padding:18px;border:1px solid #e5eaf4}
+.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;background:var(--blue);color:white;width:30px;height:30px;border-radius:50%;font-weight:bold;margin-bottom:12px}
+.security{background:var(--navy);color:white;border-radius:24px;padding:32px}
+.security h2,.security h3{color:white}
+.security p{color:#d5def5}
+.security .card{color:var(--ink)}
+.security .card p{color:var(--muted)}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video{background:white;border-radius:18px;padding:15px;border:1px solid #e4e9f5}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#111}
+.video a{color:var(--blue);font-weight:bold}
+.callout{border-left:5px solid var(--cyan);background:#e8fbfa;padding:17px 20px;border-radius:0 14px 14px 0;margin-top:20px}
+ul{padding-left:20px}
+li{margin:7px 0}
+footer{background:#0b1530;color:#dce5ff;text-align:center;padding:32px 20px}
+footer a{color:var(--cyan)}
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sources a{display:block;background:white;border:1px solid #e4e9f5;padding:15px;border-radius:12px;color:#2456bd;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:800px){.hero,.split{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.video-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid,.steps,.sources{grid-template-columns:1fr}header{padding-bottom:48px}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<header id="inicio">
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Logotipo de escudo digital"><path d="M32 3 55 12v17c0 15-10 25-23 32C19 54 9 44 9 29V12z" fill="#42d6d0"/><path d="M32 10 49 17v12c0 11-7 19-17 25-10-6-17-14-17-25V17z" fill="#142b58"/><path d="m21 32 7 7 16-17" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>BYTE SEGURO</span>
+  </div>
+  <div>
+    <a href="#sistemas">Sistemas operativos</a><a href="#nube">La nube</a><a href="#seguridad">Ciberseguridad</a><a href="#videos">Videos</a><a href="#fuentes">Fuentes</a>
+  </div>
+</nav>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Tecnología · Protección · Innovación</div>
+    <h1>Sistemas Operativos y Ciberseguridad</h1>
+    <p><strong>Eslogan:</strong> “Un sistema inteligente, un mundo digital más seguro”.</p>
+    <p>Conoce cómo funcionan los sistemas operativos en los equipos físicos y en la nube, y descubre cómo ayudan a proteger nuestra información y nuestros dispositivos.</p>
+    <a class="btn" href="#sistemas">Explorar el tema ↓</a>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 420 300" role="img" aria-label="Ilustración de computadora protegida por un escudo">
+      <rect x="45" y="40" width="260" height="175" rx="15" fill="#dce8ff"/>
+      <rect x="57" y="52" width="236" height="150" rx="8" fill="#142b58"/>
+      <circle cx="175" cy="126" r="51" fill="#246bfe"/>
+      <path d="M175 79 211 93v28c0 23-15 38-36 50-21-12-36-27-36-50V93z" fill="#42d6d0"/>
+      <path d="m158 124 12 12 24-27" fill="none" stroke="#10234a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M145 217h60l16 22H129z" fill="#9db5e6"/>
+      <path d="M110 242h130" stroke="#dce8ff" stroke-width="9" stroke-linecap="round"/>
+      <path d="M326 100c30 0 54 24 54 54s-24 54-54 54-54-24-54-54 24-54 54-54" fill="#7957e8"/>
+      <path d="M326 118 352 128v20c0 17-11 28-26 37-15-9-26-20-26-37v-20z" fill="#fff"/>
+      <path d="m314 148 9 9 17-19" fill="none" stroke="#246bfe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="350" cy="55" r="8" fill="#42d6d0"/><circle cx="85" cy="260" r="6" fill="#42d6d0"/><circle cx="290" cy="260" r="5" fill="#dce8ff"/>
+    </svg>
+    <p style="color:#dce8ff;margin:0">La tecnología funciona mejor cuando está protegida.</p>
+  </div>
+</div>
+</header>
+<main>
+
+<section id="integrantes">
+  <div class="section-head">
+    <div class="kicker">Equipo de trabajo</div>
+    <h2>Integrantes</h2>
+    <p class="lead">Alumnos que participaron en el proyecto.</p>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Montiel Herrera Cesar Antonio</h3></article>
+    <article class="card"><h3>Gomnez Altamirano Elian</h3></article>
+    <article class="card"><h3>Ramirez Felix Angel Gabriel</h3></article>
+    <article class="card"><h3>Cortes de la Rosa Diana Itzel</h3></article>
+    <article class="card"><h3>Castillo Flores Aitana Joselyn</h3></article>
+    <article class="card"><h3>Castillo de la Fuente Alberto</h3></article>
+  </div>
+</section>
+<section id="sistemas">
+ <div class="section-head"><div class="kicker">01 · Conceptos básicos</div><h2>¿Qué es un sistema operativo?</h2>
+ <p class="lead">Es el software principal de una computadora o dispositivo. Administra sus recursos y permite que las aplicaciones y las personas utilicen el equipo.</p></div>
+ <div class="grid">
+  <article class="card"><div class="icon">🖥️</div><h3>Administra el equipo</h3><p>Controla el procesador, la memoria, el almacenamiento y los dispositivos conectados.</p></article>
+  <article class="card"><div class="icon">📂</div><h3>Organiza archivos</h3><p>Permite crear, guardar, mover y eliminar carpetas y documentos.</p></article>
+  <article class="card"><div class="icon">⚙️</div><h3>Ejecuta programas</h3><p>Coordina las aplicaciones y facilita la interacción mediante ventanas, menús o comandos.</p></article>
+ </div>
+ <h3 style="margin-top:28px">Ejemplos de sistemas operativos</h3>
+ <div class="grid">
+  <article class="card"><span class="tag">Computadoras</span><h3>Windows</h3><p>Desarrollado por Microsoft. Se utiliza en computadoras personales, escuelas y empresas.</p></article>
+  <article class="card"><span class="tag">Código abierto</span><h3>Linux</h3><p>Familia de sistemas operativos de código abierto. Existen distribuciones como Ubuntu y Fedora.</p></article>
+  <article class="card"><span class="tag">Computadoras Apple</span><h3>macOS</h3><p>Sistema operativo de Apple diseñado para sus computadoras Mac.</p></article>
+ </div>
+</section>
+<section id="nube">
+ <div class="section-head"><div class="kicker">02 · Entornos de trabajo</div><h2>Sistemas operativos físicos y en la nube</h2><p class="lead">Los sistemas operativos pueden funcionar directamente en un dispositivo o formar parte de servicios informáticos alojados en centros de datos y accesibles por internet.</p></div>
+ <div class="split">
+  <div class="panel"><span class="tag">Equipo físico</span><h3>¿Cómo funciona?</h3><p>Se instala en el almacenamiento de una computadora, laptop o servidor físico. Administra directamente el hardware del dispositivo.</p><ul><li>Usa los componentes del equipo.</li><li>Puede funcionar sin conexión a internet.</li><li>Ejemplos: Windows, Ubuntu Linux y macOS.</li></ul></div>
+  <div class="panel cloud"><span class="tag">Servicios en la nube</span><h3>¿Cómo funciona?</h3><p>Los recursos de cómputo se ofrecen desde servidores de centros de datos y se administran a través de plataformas conectadas a internet.</p><ul><li>Permite acceder a recursos a distancia.</li><li>Puede ampliar o reducir recursos según la necesidad.</li><li>Ejemplos: máquinas virtuales en Azure o Google Cloud.</li></ul></div>
+ </div>
+ <div class="callout"><strong>Importante:</strong> la nube no significa que el sistema operativo desaparezca. Las máquinas virtuales en la nube también utilizan un sistema operativo, pero se ejecutan en infraestructura remota.</div>
+</section>
+<section id="relacion">
+ <div class="section-head"><div class="kicker">03 · Conexión esencial</div><h2>Relación entre los sistemas operativos y la ciberseguridad</h2><p class="lead">El sistema operativo es una parte fundamental de la seguridad porque controla el acceso al dispositivo, administra permisos y ayuda a detectar o bloquear amenazas.</p></div>
+ <div class="grid">
+  <article class="card"><div class="icon">🔐</div><h3>Control de acceso</h3><p>Permite crear cuentas, usar contraseñas y asignar permisos para evitar accesos no autorizados.</p></article>
+  <article class="card"><div class="icon">🛡️</div><h3>Defensa contra amenazas</h3><p>Incluye herramientas como antivirus, firewall y filtros que ayudan a detectar programas o conexiones peligrosas.</p></article>
+  <article class="card"><div class="icon">🔄</div><h3>Actualizaciones</h3><p>Corrigen errores y vulnerabilidades para mantener el sistema más protegido.</p></article>
+ </div>
+</section>
+<section id="seguridad">
+ <div class="security">
+  <div class="kicker" style="color:#42d6d0">04 · Protección práctica</div>
+  <h2>¿Cómo protegen los sistemas operativos los equipos y el software?</h2>
+  <p>La seguridad se construye con varias medidas que trabajan juntas. Algunas funciones ya vienen integradas en el sistema operativo y otras dependen de la configuración y los hábitos de las personas.</p>
+  <div class="grid">
+   <article class="card"><div class="icon">🧱</div><h3>Firewall</h3><p>Filtra el tráfico de red y ayuda a bloquear conexiones no permitidas.</p></article>
+   <article class="card"><div class="icon">🦠</div><h3>Antivirus</h3><p>Analiza archivos y programas para detectar y tratar software malicioso.</p></article>
+   <article class="card"><div class="icon">👤</div><h3>Usuarios y permisos</h3><p>Limita las acciones de cada cuenta y evita que todos tengan permisos de administrador.</p></article>
+   <article class="card"><div class="icon">🔒</div><h3>Cifrado</h3><p>Protege la información para que no pueda leerse fácilmente sin autorización.</p></article>
+   <article class="card"><div class="icon">⬆️</div><h3>Actualizaciones</h3><p>Instala correcciones de seguridad y mejora la protección del sistema.</p></article>
+   <article class="card"><div class="icon">💾</div><h3>Copias de seguridad</h3><p>Permite recuperar archivos importantes si se pierden o dañan.</p></article>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">Hábitos para navegar con mayor seguridad</h3>
+ <div class="steps">
+  <div class="step"><strong>Actualiza</strong><p class="small">Mantén el sistema y las aplicaciones al día.</p></div>
+  <div class="step"><strong>Verifica</strong><p class="small">Descarga programas desde sitios oficiales.</p></div>
+  <div class="step"><strong>Protege</strong><p class="small">Utiliza contraseñas seguras y activa la verificación en dos pasos cuando esté disponible.</p></div>
+  <div class="step"><strong>Respalda</strong><p class="small">Guarda copias de tus archivos importantes.</p></div>
+ </div>
+</section>
+<section id="virtuales">
+ <div class="section-head"><div class="kicker">05 · Laboratorio virtual</div><h2>¿Qué es una máquina virtual?</h2><p class="lead">Es una computadora simulada mediante software que funciona dentro de otra computadora física. Puede tener su propio sistema operativo, memoria, almacenamiento y configuración de red.</p></div>
+ <div class="split">
+  <div class="card"><h3>Ventajas</h3><ul><li>Probar diferentes sistemas operativos.</li><li>Practicar instalaciones sin reemplazar el sistema principal.</li><li>Crear entornos de aprendizaje y pruebas.</li><li>Guardar estados y realizar copias de la máquina virtual.</li></ul></div>
+  <div class="card"><h3>Programa utilizado: VirtualBox</h3><p>Oracle VM VirtualBox es un programa de virtualización que permite crear y ejecutar máquinas virtuales en un equipo compatible.</p><p class="small">Una máquina virtual necesita recursos del equipo anfitrión, como memoria RAM, espacio de almacenamiento y capacidad de procesamiento.</p></div>
+ </div>
+ <h3 style="margin-top:30px">Videos: creación e instalación de máquinas virtuales</h3>
+ <div class="video-grid" id="videos">
+  <article class="video"><h3>1. Crear una máquina virtual e instalar Windows</h3><iframe src="https://www.youtube-nocookie.com/embed/DAAQtkOYGXQ" title="Instalar VirtualBox y Windows en una máquina virtual" loading="lazy" allowfullscreen></iframe><p>Guía para instalar VirtualBox, preparar la imagen de Windows y crear una máquina virtual.</p><a href="https://www.youtube.com/watch?v=DAAQtkOYGXQ" target="_blank" rel="noopener">Ver video en YouTube ↗</a></article>
+  <article class="video"><h3>2. Instalar Ubuntu Linux en VirtualBox</h3><iframe src="https://mediateca.educa.madrid.org/video/4dpxwfhdfpr4p799/fs" title="Instalación de Ubuntu en una máquina virtual" loading="lazy" allowfullscreen></iframe><p>Tutorial educativo que muestra los pasos para instalar Ubuntu Desktop en una máquina virtual creada con VirtualBox.</p><a href="https://mediateca.educa.madrid.org/video/4dpxwfhdfpr4p799" target="_blank" rel="noopener">Ver video educativo ↗</a></article>
+ </div>
+ <div class="callout"><strong>Aprendizaje:</strong> al utilizar máquinas virtuales podemos conocer distintos sistemas operativos y comprender mejor cómo se configuran y protegen los entornos informáticos.</div>
+</section>
+<section id="conclusion">
+ <div class="section-head"><div class="kicker">06 · Para recordar</div><h2>Conclusión</h2><p class="lead">Los sistemas operativos hacen posible el funcionamiento de los dispositivos y la ejecución de programas. Pueden trabajar en equipos físicos o en infraestructura de nube. Su relación con la ciberseguridad es muy importante porque ayudan a controlar accesos, proteger archivos, administrar conexiones y reducir riesgos. Mantenerlos actualizados y utilizarlos responsablemente contribuye a crear un entorno digital más seguro.</p></div>
+</section>
+<section id="fuentes">
+ <div class="section-head"><div class="kicker">07 · Consulta</div><h2>Fuentes de información</h2><p class="lead">Material de consulta para ampliar los temas de sistemas operativos, seguridad y virtualización.</p></div>
+ <div class="sources">
+  <a href="https://learn.microsoft.com/es-es/windows/security/book/operating-system-security-virus-and-threat-protection" target="_blank" rel="noopener">Microsoft Learn — Seguridad del sistema operativo ↗</a>
+  <a href="https://support.microsoft.com/es-es/windows/security/windows-security/windows-security-app-overview" target="_blank" rel="noopener">Microsoft Support — Seguridad de Windows ↗</a>
+  <a href="https://www.gob.mx/cms/uploads/attachment/file/555226/Gui_a_de_Ciberseguridad_SCT_VF.pdf" target="_blank" rel="noopener">Gobierno de México — Guía de Ciberseguridad ↗</a>
+  <a href="https://www.virtualbox.org/" target="_blank" rel="noopener">Oracle — VirtualBox ↗</a>
+  <a href="https://ubuntu.com/" target="_blank" rel="noopener">Ubuntu — Sitio oficial ↗</a>
+  <a href="https://mediateca.educa.madrid.org/video/4dpxwfhdfpr4p799" target="_blank" rel="noopener">EducaMadrid — Instalación de Ubuntu Desktop ↗</a>
+ </div>
+</section>
+</main>
+<footer>
+ <strong>BYTE SEGURO · Sistemas Operativos y Ciberseguridad</strong>
+ <p>“Un sistema inteligente, un mundo digital más seguro”.</p>
+ <p class="small" style="color:#b8c6e7">Proyecto escolar · Diseño educativo</p>
+ <a href="#inicio">Volver al inicio ↑</a>
+</footer>
+</body>
+</html>
